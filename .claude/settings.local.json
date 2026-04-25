@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.mdc.edu)",
+      "Bash(curl -s -L \"https://www.mdc.edu/changemaking/\" -o /tmp/mdc.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -L \"https://www.mdc.edu/changemaking/\" -o ./mdc_page.html)",
+      "Bash(curl -s -L \"https://www.mdc.edu/changemaking/css/site.css\" -o ./mdc_site.css)",
+      "Bash(curl -s -L \"https://www.mdc.edu/college_wide/template14/css/mdc.css\" -o ./mdc_main.css)",
+      "Bash(curl -s -L \"https://www.mdc.edu/college_wide/template14/css/patterns.css\" -o ./mdc_patterns.css)",
+      "Bash(python -c \"import ast, pathlib; [ast.parse\\(p.read_text\\(encoding='utf-8'\\)\\) for p in pathlib.Path\\('backend'\\).rglob\\('*.py'\\)]; print\\('syntax OK'\\)\")",
+      "Bash(venv/Scripts/python -c \"from backend.api import main; from backend import ingest; print\\('imports OK, app =', main.app.title\\)\")"
+    ]
+  }
+}
